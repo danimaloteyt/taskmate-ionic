@@ -1,0 +1,66 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Nueva Tarea</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()" shape="round" fill="clear">
+        <ion-icon name="close-circle" slot="icon-only" color="medium"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding modal-content">
+  <div class="form-group">
+    <label class="form-label">Titulo <span class="required">*</span></label>
+    <ion-item class="form-item" lines="none">
+      <ion-input
+        [(ngModel)]="title"
+        placeholder="¿Que tienes que hacer?"
+        [clearInput]="true"
+      ></ion-input>
+    </ion-item>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Descripcion</label>
+    <ion-item class="form-item" lines="none">
+      <ion-textarea
+        [(ngModel)]="description"
+        rows="3"
+        placeholder="Anade mas detalles..."
+      ></ion-textarea>
+    </ion-item>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Prioridad</label>
+    <div class="priority-options">
+      <button class="priority-btn"
+        [class.active]="priority === 'baja'"
+        [class.baja]="priority === 'baja'"
+        (click)="priority = 'baja'">
+        <span class="priority-dot baja-dot"></span>
+        Baja
+      </button>
+      <button class="priority-btn"
+        [class.active]="priority === 'media'"
+        [class.media]="priority === 'media'"
+        (click)="priority = 'media'">
+        <span class="priority-dot media-dot"></span>
+        Media
+      </button>
+      <button class="priority-btn"
+        [class.active]="priority === 'alta'"
+        [class.alta]="priority === 'alta'"
+        (click)="priority = 'alta'">
+        <span class="priority-dot alta-dot"></span>
+        Alta
+      </button>
+    </div>
+  </div>
+
+  <ion-button expand="block" shape="round" class="save-btn" (click)="save()" [disabled]="!title.trim()">
+    <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+    Guardar Tarea
+  </ion-button>
+</ion-content>

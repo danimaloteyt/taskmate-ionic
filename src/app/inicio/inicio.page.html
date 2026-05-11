@@ -1,0 +1,43 @@
+<!-- Pantalla de inicio -->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>TaskMate</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Saludo personalizado -->
+  <div class="welcome-section">
+    <h2>¡Hola, Daniel! 👋</h2>
+    <p>Tienes <strong>0 tareas</strong> pendientes hoy.</p>
+  </div>
+
+  <!-- Tarjeta de resumen -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Resumen del día</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col class="stat-col">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Pendientes</div>
+          </ion-col>
+          <ion-col class="stat-col">
+            <div class="stat-number">0</div>
+            <div class="stat-label">Completadas</div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- FAB con icono + en esquina inferior derecha -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" aria-label="Agregar tarea">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
